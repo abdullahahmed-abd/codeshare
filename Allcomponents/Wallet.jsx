@@ -17,17 +17,17 @@ import BackgroundGraphic from '../assets/Background.png';
 import walletcircleimg from '../assets/walletcircleimg.png';
 import card from '../assets/Walletimages/Card.png';
 import LinearGradient from 'react-native-linear-gradient';
-import axios from 'axios';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
 import CookieManager from '@react-native-cookies/cookies';
 
 const { width } = Dimensions.get('window');
-const BACKEND_URL = 'https://502ea5ad5cdc.ngrok-free.app/api/sunduk-service';
+const BACKEND_URL = 'https://ad2c1292da23.ngrok-free.app/api/sunduk-service';
 
 const Wallet = () => {
-  const { isQuickLogin, setisQuickLogin, userdata, setUserData } = useContext(AppContext);
+  const { isQuickLogin, setisQuickLogin, setUserData } = useContext(AppContext);
   const navigation = useNavigation();
 
+  // 🔹 Google Login Flow
   const googleLogin = async () => {
     const loginUrl = `${BACKEND_URL}/oauth2/authorization/google`;
     const redirectUrl = 'islamicbank://login-success';
@@ -55,6 +55,7 @@ const Wallet = () => {
     }
   };
 
+  // 🔹 Deep Link Handler
   const handleDeepLink = async ({ url }) => {
     console.log('Deep Link Received:', url);
 
@@ -68,15 +69,16 @@ const Wallet = () => {
       if (!jsessionid) {
         throw new Error('No session ID received');
       }
-      if(email && fullName) {
+
+      if (email && fullName) {
         setUserData({ email, fullName });
       }
 
-      // Set session cookie
-      await CookieManager.set('https://502ea5ad5cdc.ngrok-free.app', {
+      // 🔹 Set Cookie Globally
+      await CookieManager.set('https://ad2c1292da23.ngrok-free.app', {
         name: 'JSESSIONID',
         value: jsessionid,
-        domain: '502ea5ad5cdc.ngrok-free.app',
+        domain: 'ad2c1292da23.ngrok-free.app',
         path: '/',
         version: '1',
         secure: true,
@@ -84,7 +86,7 @@ const Wallet = () => {
         expires: '2025-12-31T23:59:59.00Z',
       });
 
-      console.log('Session cookie set successfully');
+      console.log('✅ Session cookie set successfully');
       navigation.navigate('Landingpage');
     } catch (error) {
       console.error('Error handling deep link:', error);
@@ -92,6 +94,7 @@ const Wallet = () => {
     }
   };
 
+  // 🔹 Add Deep Link Listener
   useEffect(() => {
     const listener = Linking.addEventListener('url', handleDeepLink);
 
@@ -107,25 +110,51 @@ const Wallet = () => {
   }, []);
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: isQuickLogin ? 'rgba(0, 0, 0, 0.1)' : '#fff' }]}>
-      <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-        <Image source={BackgroundGraphic} style={styles.backgroundImage} resizeMode="cover" />
+    <SafeAreaView
+      style={[
+        styles.container,
+        { backgroundColor: isQuickLogin ? 'rgba(0, 0, 0, 0.1)' : '#fff' },
+      ]}
+    >
+      <ScrollView
+        contentContainerStyle={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+      >
+        <Image
+          source={BackgroundGraphic}
+          style={styles.backgroundImage}
+          resizeMode="cover"
+        />
 
         <TouchableOpacity onPress={() => setisQuickLogin(false)}>
-          <Image source={walletcircleimg} style={styles.walletCircle} resizeMode="contain" />
+          <Image
+            source={walletcircleimg}
+            style={styles.walletCircle}
+            resizeMode="contain"
+          />
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => setisQuickLogin(false)}>
-          <Image source={card} style={styles.cardImage} resizeMode="contain" />
+          <Image
+            source={card}
+            style={styles.cardImage}
+            resizeMode="contain"
+          />
         </TouchableOpacity>
 
         <View style={styles.textContainer}>
           <Text style={styles.heading}>Your Digital Islamic Wallet</Text>
-          <Text style={styles.subHeading}>Seamless, secure, and smart payments made easy</Text>
+          <Text style={styles.subHeading}>
+            Seamless, secure, and smart payments made easy
+          </Text>
         </View>
 
         <View style={styles.buttonContainer}>
-          <TouchableOpacity activeOpacity={0.8} onPress={googleLogin} style={{ marginBottom: 15 }}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={googleLogin}
+            style={{ marginBottom: 15 }}
+          >
             <LinearGradient
               colors={['#D4A852', '#AD7C20']}
               start={{ x: 0.2, y: 0 }}
@@ -151,9 +180,21 @@ const Wallet = () => {
             </LinearGradient>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={0.8} onPress={() => setisQuickLogin(true)} style={styles.quickLoginButton}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => setisQuickLogin(true)}
+            style={styles.quickLoginButton}
+          >
             <Text style={styles.buttonText}>Quick Login</Text>
-            <Text style={{ color: '#fff', marginLeft: 8, fontSize: width * 0.05 }}>{'→'}</Text>
+            <Text
+              style={{
+                color: '#fff',
+                marginLeft: 8,
+                fontSize: width * 0.05,
+              }}
+            >
+              {'→'}
+            </Text>
           </TouchableOpacity>
         </View>
 
@@ -186,7 +227,7 @@ const styles = StyleSheet.create({
   cardImage: {
     width: width * 0.5,
     aspectRatio: 0.8,
-    top: -width * 0.30,
+    top: -width * 0.3,
     alignSelf: 'center',
   },
   textContainer: {
@@ -194,7 +235,7 @@ const styles = StyleSheet.create({
     marginTop: 0,
   },
   heading: {
-    fontSize: width * 0.090,
+    fontSize: width * 0.09,
     fontWeight: '800',
     color: '#000',
   },
@@ -229,6 +270,3 @@ const styles = StyleSheet.create({
 });
 
 export default Wallet;
-
-
-// adb shell am start -W -a android.intent.action.VIEW -d "islamicbank://login-success?JSESSIONID=test123"

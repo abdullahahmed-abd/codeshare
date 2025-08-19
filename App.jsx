@@ -15,7 +15,9 @@ import UserProfileScreen from './Allcomponents/Userprofile';
 import LoginScreen from './Allcomponents/Login/Login';
 import Landingpage from './Allcomponents/Landingpage';
 import CurrencyConverter from './Allcomponents/CurrencyConverter';
-
+import Addmoney from './Allcomponents/Addmoney';
+import Paymoney from './Allcomponents/Paymoney';
+import Success from './Allcomponents/Success';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +28,11 @@ const linking = {
       Landingpage: {
         path: 'login-success',
       },
+      Success:{
+        path:"payment-success"
+      }
+      
+      
     },
   },
 };
@@ -38,10 +45,14 @@ function App() {
        <Stack.Navigator initialRouteName="Wallet" screenOptions={{ headerShown: false }}>
         <Stack.Screen name="HomePage" component={HomePage} />
         <Stack.Screen name="Wallet" component={Wallet} />
+        <Stack.Screen name="Addmoney" component={Addmoney} />
+        <Stack.Screen name="Paymoney" component={Paymoney} />
         <Stack.Screen name="userprofile" component={UserProfileScreen} />
         <Stack.Screen name="Loginscreen" component={LoginScreen} />
         <Stack.Screen name="Landingpage" component={Landingpage} />
         <Stack.Screen name="CurrencyConverter" component={CurrencyConverter} />
+        <Stack.Screen name="Success" component={Success} />
+
        </Stack.Navigator>
     </NavigationContainer>
   );

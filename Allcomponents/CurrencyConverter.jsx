@@ -47,7 +47,7 @@ export default function CurrencyConverter() {
 
       // Step 1: Get cookies
       const cookies = await CookieManager.get(
-        "https://502ea5ad5cdc.ngrok-free.app"
+        "https://ad2c1292da23.ngrok-free.app"
       );
       console.log("Retrieved Cookies:", cookies);
 
@@ -68,7 +68,7 @@ export default function CurrencyConverter() {
       // Step 4: Make request
       console.log("Sending request to backend...");
       const response = await axios.get(
-        `https://502ea5ad5cdc.ngrok-free.app/api/sunduk-service/convert`,
+        `https://ad2c1292da23.ngrok-free.app/api/sunduk-service/convert`,
         {
           params: {
             amount,

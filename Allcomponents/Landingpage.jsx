@@ -32,9 +32,16 @@ const LandingPage = () => {
         </TouchableOpacity>
 
         <TouchableOpacity className="absolute top-[70%] self-center">
-          <Text className="text-lg md:text-2xl font-semibold text-black">Add Money</Text>
+          <Text className="text-lg md:text-2xl font-semibold text-black"
+          onPress={()=>navigation.navigate('Addmoney')}
+          >Addmoney</Text>
         </TouchableOpacity>
 
+  <TouchableOpacity className="absolute top-[80%] self-center">
+          <Text className="text-lg md:text-2xl font-semibold text-black"
+          onPress={()=>navigation.navigate('Paymoney')}
+          >Paymoney</Text>
+        </TouchableOpacity>
         {/* Bottom Navigation */}
         <LinearGradient
           colors={['#c7962b', '#b6801c']}
@@ -54,7 +61,7 @@ const LandingPage = () => {
             <Text className="text-[10px] text-white mt-1">History</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => navigation.navigate('userprofile')} className="items-center">
+          <TouchableOpacity  onPress={() => navigation.navigate('userprofile')} className="absolute  items-center">
             <Text className="text-[10px] text-white mt-1">Profile</Text>
           </TouchableOpacity>
         </LinearGradient>

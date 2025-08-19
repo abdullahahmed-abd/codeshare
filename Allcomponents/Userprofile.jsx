@@ -150,8 +150,8 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   placeholderText: {
-    fontSize: 40,
-    color: '#fff',
+    fontSize: 80,
+    color: 'black',
     fontWeight: 'bold',
   },
   editOverlayBtn: {
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   userName: {
-    fontSize: 22,
+    fontSize: 40,
     fontWeight: '700',
     textAlign: 'center',
     color: 'black',
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   infoText: {
-    fontSize: 16,
+    fontSize: 20,
     color: '#000',
   },
   bottomEditBtn: {
